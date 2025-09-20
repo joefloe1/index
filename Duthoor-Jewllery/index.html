@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUTHOOR | Fine Jewellery Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a18 0%, #1a1a2e 100%);
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(10, 10, 24, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #e0e0e0;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: #4a8cff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #4a8cff;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a18 100%);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: #c4c4c4;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 1px solid #4a8cff;
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 16px;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #4a8cff;
+            transform: translateY(-3px);
+        }
+
+        /* Collection Section */
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: #4a8cff;
+            margin: 15px auto;
+        }
+
+        .collection {
+            padding: 100px 0;
+        }
+
+        .jewelry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .jewelry-item {
+            background: rgba(30, 30, 46, 0.6);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .jewelry-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .placeholder-img {
+            height: 250px;
+            background: linear-gradient(45deg, #2c2c4b 0%, #1e1e2e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a8cff;
+            font-size: 40px;
+        }
+
+        .jewelry-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .jewelry-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .jewelry-info p {
+            color: #a0a0a0;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .price {
+            color: #4a8cff;
+            font-size: 20px;
+            font-weight: 300;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: rgba(20, 20, 35, 0.6);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #c4c4c4;
+        }
+
+        .about-image {
+            flex: 1;
+            height: 400px;
+            background: linear-gradient(45deg, #2c2c4b 0%, #1e1e2e 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a8cff;
+            font-size: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a18;
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 400;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3:after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 1px;
+            background: #4a8cff;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-section p {
+            color: #a0a0a0;
+            margin-bottom: 15px;
+        }
+
+        .socials a {
+            display: inline-block;
+            margin-right: 15px;
+            color: #e0e0e0;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .socials a:hover {
+            color: #4a8cff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #a0a0a0;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 20px;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-image {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">DUTHOOR<span>JEWELLERY</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Collection</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Elegance Redefined</h1>
+            <p>Discover our exclusive collection of handcrafted jewelry, where timeless elegance meets contemporary design.</p>
+            <a href="#" class="btn">View Collection</a>
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section class="collection">
+        <div class="container">
+            <h2 class="section-title">Featured Pieces</h2>
+            <div class="jewelry-grid">
+                <div class="jewelry-item">
+                    <div class="placeholder-img">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <div class="jewelry-info">
+                        <h3>[Item 1]</h3>
+                        <p>[Item 1 - Description]</p>
+                        <span class="price">[Item 1 - Price]</span>
+                    </div>
+                </div>
+                <div class="jewelry-item">
+                    <div class="placeholder-img">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="jewelry-info">
+                        <h3>[Item 2]</h3>
+                        <p>[Item 2 - Description]</p>
+                        <span class="price">[Item 2 - Price]</span>
+                    </div>
+                </div>
+                <div class="jewelry-item">
+                    <div class="placeholder-img">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <div class="jewelry-info">
+                        <h3>[Item 3]</h3>
+                        <p>[Item 3 - Description]</p>
+                        <span class="price">[Item 3 - Price]</span>
+                    </div>
+                </div>
+                <div class="jewelry-item">
+                    <div class="placeholder-img">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="jewelry-info">
+                        <h3>[Item 4]</h3>
+                        <p>[Item 4 -Description]</p>
+                        <span class="price">[Item 4 - Price]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2 class="section-title">Craftsmanship</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Excellence in Every Detail</h2>
+                    <p>At Duthoor Jewellery, we believe that true luxury lies in the details. Each piece in our collection is meticulously crafted by master artisans with decades of experience.</p>
+                    <p>We source only the finest materials, from conflict-free diamonds to the purest precious metals, ensuring that every piece meets our exacting standards of quality and ethical responsibility.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-crown"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>Duthoor Jewellery creates exquisite jewellery that celebrates life's most precious moments with elegance and style.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="socials">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i>[Company Adress]</p>
+                    <p><i class="fas fa-phone"></i>[Company Number]</p>
+                    <p><i class="fas fa-envelope"></i>[Company Email]</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DUTHOOR JEWELLERY. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple animation for jewelry items on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const jewelryItems = document.querySelectorAll('.jewelry-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            jewelryItems.forEach(item => {
+                item.style.opacity = 0;
+                item.style.transform = 'translateY(50px)';
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>
